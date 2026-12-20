@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Painel | Eletroporto</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#06080c">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="admin.css?v=2">
+</head>
+<body>
+  <noscript>O painel precisa do JavaScript ligado.</noscript>
+
+  <!-- LOGIN: a sala vai acendendo conforme os campos são preenchidos -->
+  <main class="porta" id="porta" hidden>
+    <div class="porta__sala" aria-hidden="true">
+      <img src="assets/hero/apagada-m.webp" alt="">
+      <img class="luz" id="luz1" src="assets/hero/arandelas-m.webp" alt="">
+      <img class="luz" id="luz2" src="assets/hero/fita-m.webp" alt="">
+      <img class="luz" id="luz3" src="assets/hero/pendentes-m.webp" alt="">
+    </div>
+    <form class="porta__caixa" id="entrar">
+      <img class="porta__logo" src="assets/logo-m.webp" width="1869" height="346" alt="Eletroporto">
+      <h1>Painel da loja</h1>
+      <label>Nome<input id="nome" name="nome" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label>
+      <label>Senha
+        <span class="senha"><input id="senha" name="senha" type="password" autocomplete="current-password" maxlength="72" required><button type="button" id="verSenha" aria-pressed="false">Mostrar</button></span>
+      </label>
+      <p class="erro" id="erroLogin" role="alert"></p>
+      <button class="b b--sol" type="submit">Entrar</button>
+    </form>
+  </main>
+
+  <!-- PAINEL -->
+  <div class="painel" id="painel" hidden>
+    <aside class="lado">
+      <img src="assets/logo-m.webp" width="1869" height="346" alt="Eletroporto">
+      <nav id="nav" aria-label="Painel"></nav>
+      <div class="lado__fim">
+        <a href="https://joaogmb5522-hub.github.io/eletroporto/" target="_blank" rel="noopener">Ver o site</a>
+        <button type="button" id="sair">Sair</button>
+      </div>
+    </aside>
+    <main class="area" id="area" tabindex="-1"></main>
+  </div>
+
+  <dialog class="ficha" id="ficha"></dialog>
+  <dialog class="ficha ficha--curta" id="confirma"></dialog>
+  <div class="recado" id="recado" role="status" popover="manual"></div>
+
+  <script src="js/banco.js?v=12"></script>
+  <script src="admin.js?v=2"></script>
+</body>
+</html>
